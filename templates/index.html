@@ -1,0 +1,290 @@
+<!--<!DOCTYPE html>-->
+<!--<html>-->
+<!--<head>-->
+<!--    <title>Bangalore House Price Predictor</title>-->
+
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: Arial;-->
+<!--            background-color: #2f3e46;-->
+<!--        }-->
+
+<!--        .container {-->
+<!--            width: 60%;-->
+<!--            margin: auto;-->
+<!--            margin-top: 50px;-->
+<!--            background: white;-->
+<!--            padding: 25px;-->
+<!--            border-radius: 8px;-->
+<!--        }-->
+
+<!--        h1 {-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        p {-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        .form-row {-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            margin-bottom: 20px;-->
+<!--        }-->
+
+<!--        .form-group {-->
+<!--            width: 48%;-->
+<!--        }-->
+
+<!--        label {-->
+<!--            font-weight: bold;-->
+<!--            display: block;-->
+<!--            margin-bottom: 6px;-->
+<!--        }-->
+
+<!--        select, input {-->
+<!--            width: 100%;-->
+<!--            padding: 10px;-->
+<!--            border: 1px solid #ccc;-->
+<!--            border-radius: 4px;-->
+<!--        }-->
+
+<!--        button {-->
+<!--            width: 100%;-->
+<!--            padding: 12px;-->
+<!--            background-color: #1d72b8;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            font-size: 16px;-->
+<!--            cursor: pointer;-->
+<!--            border-radius: 4px;-->
+<!--        }-->
+
+<!--        .result {-->
+<!--            text-align: center;-->
+<!--            font-size: 20px;-->
+<!--            margin-top: 20px;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--<div class="container">-->
+<!--    <h1>Welcome to Bangalore House Price Predictor</h1>-->
+<!--    <p>Want to predict the price of a new House in Bangalore? Try filling the details below:</p>-->
+
+<!--    <form action="/predict" method="POST">-->
+
+<!--        &lt;!&ndash; Row 1 &ndash;&gt;-->
+<!--        <div class="form-row">-->
+<!--            <div class="form-group">-->
+<!--                <label>Select the Location:</label>-->
+<!--                <select name="location">-->
+<!--                    {% for loc in locations %}-->
+<!--                        <option value="{{loc}}">{{loc}}</option>-->
+<!--                    {% endfor %}-->
+<!--                </select>-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Enter BHK:</label>-->
+<!--                <input type="number" name="bhk" required>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Row 2 &ndash;&gt;-->
+<!--        <div class="form-row">-->
+<!--            <div class="form-group">-->
+<!--                <label>Enter Number of Bathrooms:</label>-->
+<!--                <input type="number" name="bath" required>-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Enter Total Square Feet:</label>-->
+<!--                <input type="number" name="sqft" required>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <button type="submit">Predict Price</button>-->
+<!--    </form>-->
+
+<!--    {% if prediction %}-->
+<!--        <div class="result">-->
+<!--            Prediction: ₹{{prediction}}-->
+<!--        </div>-->
+<!--    {% endif %}-->
+
+<!--</div>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+<!----------------------------------------------------------------->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Real Estate Intelligence System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #2f3e46;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1, h3 {
+            text-align: center;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            width: 48%;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1d72b8;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 6px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: darkred;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AI Real Estate Intelligence System</h1>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Select Location</label>
+                <select name="location">
+                    {% for loc in locations %}
+                        <option value="{{loc}}">{{loc}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>BHK</label>
+                <input type="number" name="bhk" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Bathrooms</label>
+                <input type="number" name="bath" required>
+            </div>
+
+            <div class="form-group">
+                <label>Square Feet</label>
+                <input type="number" name="sqft" required>
+            </div>
+        </div>
+
+        <button type="submit">Predict & Analyze</button>
+    </form>
+
+    {% if prediction %}
+
+    <div class="result-box">
+        <h3>Predicted Price: ₹{{prediction}}</h3>
+        <h3>Price Range: ₹{{low}} - ₹{{high}}</h3>
+        <h3>Market Average: ₹{{avg_price}}</h3>
+        <h3 class="status">Status: {{status}}</h3>
+    </div>
+
+    <div class="result-box">
+        <h3>Similar Houses</h3>
+        <table>
+            <tr>
+                <th>Sqft</th>
+                <th>Bath</th>
+                <th>Price (Lakh)</th>
+            </tr>
+            {% for house in similar %}
+            <tr>
+                <td>{{house.total_sqft}}</td>
+                <td>{{house.bath}}</td>
+                <td>{{house.price}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="result-box">
+        <h3>Recommended Cheaper Locations</h3>
+        <ul>
+            {% for loc in recommended %}
+                <li>{{loc}}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
